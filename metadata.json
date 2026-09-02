@@ -1,0 +1,6 @@
+{
+  "name": "CareerCoach IA",
+  "description": "Coach de carrière virtuel IA pour le marché francophone africain : analyse et correction de CV, simulation d'entretien, optimisation LinkedIn/TikTok/Facebook, match score et lettre de motivation.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

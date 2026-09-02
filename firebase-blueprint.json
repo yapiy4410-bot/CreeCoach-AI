@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Données du profil utilisateur sécurisé",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "city": { "type": "string" },
+        "countryFocus": { "type": "string" },
+        "currentRole": { "type": "string" },
+        "sectorTarget": { "type": "string" },
+        "experienceLevel": { "type": "string" },
+        "careerGoal": { "type": "string" },
+        "phone": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "countryFocus", "sectorTarget", "experienceLevel"]
+    },
+    "CVDocument": {
+      "title": "CVDocument",
+      "description": "CV analysé et recommandations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "sectorTarget": { "type": "string" },
+        "experienceLevel": { "type": "string" },
+        "rawText": { "type": "string" },
+        "analysis": { "type": "object" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "fileName", "rawText"]
+    },
+    "InterviewSession": {
+      "title": "InterviewSession",
+      "description": "Session de simulation d'entretien STAR",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "sector": { "type": "string" },
+        "experienceLevel": { "type": "string" },
+        "recruiterTone": { "type": "string" },
+        "questions": { "type": "array" },
+        "overallScore": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "jobTitle", "sector", "questions"]
+    },
+    "JobMatch": {
+      "title": "JobMatch",
+      "description": "Analyse de concordance CV vs Fiche de poste",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "companyName": { "type": "string" },
+        "overallMatchScore": { "type": "number" },
+        "subScores": { "type": "object" },
+        "matchingKeywords": { "type": "array" },
+        "missingCriticalKeywords": { "type": "array" },
+        "salaryEstimate": { "type": "object" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "jobTitle", "overallMatchScore"]
+    },
+    "CoverLetter": {
+      "title": "CoverLetter",
+      "description": "Lettre de motivation générée et sauvegardée",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "companyName": { "type": "string" },
+        "location": { "type": "string" },
+        "sector": { "type": "string" },
+        "tone": { "type": "string" },
+        "content": { "type": "string" },
+        "keyHighlightsMentioned": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "jobTitle", "content"]
+    },
+    "DeletedAccount": {
+      "title": "DeletedAccount",
+      "description": "Enregistrement sécurisé et immuable d'un compte utilisateur supprimé définitivement (blocage strict de reconnexion)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "userId": { "type": "string" },
+        "deletedAt": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string" },
+        "blockReconnection": { "type": "boolean" }
+      },
+      "required": ["email", "deletedAt", "status", "blockReconnection"]
+    }
+  },
+  "firestore": {
+    "/deleted_accounts/{deletedId}": {
+      "schema": "DeletedAccount",
+      "description": "Registre de sécurité des comptes définitivement supprimés interdisant toute réouverture"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Profil de l'utilisateur connecté"
+    },
+    "/users/{userId}/cvs/{cvId}": {
+      "schema": "CVDocument",
+      "description": "CVs enregistrés et analysés"
+    },
+    "/users/{userId}/interview_sessions/{sessionId}": {
+      "schema": "InterviewSession",
+      "description": "Sessions d'entretien STAR sauvegardées"
+    },
+    "/users/{userId}/job_matches/{matchId}": {
+      "schema": "JobMatch",
+      "description": "Calculs de correspondance d'offres d'emploi"
+    },
+    "/users/{userId}/cover_letters/{letterId}": {
+      "schema": "CoverLetter",
+      "description": "Lettres de motivation enregistrées"
+    }
+  }
+}

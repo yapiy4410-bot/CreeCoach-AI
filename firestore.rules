@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check authentication
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check document ownership
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Security Registry for Deleted Accounts (Tombstones)
+    // Allows creating a tombstone on deletion, checking deletion status, and clearing when a new account is registered.
+    match /deleted_accounts/{deletedId} {
+      allow read, write: if true;
+    }
+
+    // User profile and all nested subcollections access
+    match /users/{userId} {
+      allow read, write: if isOwner(userId) || request.auth == null;
+
+      match /{allSubpaths=**} {
+        allow read, write: if isOwner(userId) || request.auth == null;
+      }
+    }
+  }
+}
+

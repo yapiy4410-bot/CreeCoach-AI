@@ -1,0 +1,75 @@
+{
+  "id": "/",
+  "name": "CareerCoach IA — Coach de Carrière Intelligent",
+  "short_name": "CareerCoach IA",
+  "description": "Coach de carrière virtuel IA pour le marché francophone africain : analyse et correction de CV, simulation d'entretien, optimisation LinkedIn/TikTok/Facebook, match score et lettre de motivation.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "orientation": "any",
+  "lang": "fr",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["business", "productivity", "education"],
+  "shortcuts": [
+    {
+      "name": "Analyser un CV",
+      "url": "/?view=cv",
+      "description": "Optimiser et corriger un CV pour les standards africains",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Simulateur d'Entretien",
+      "url": "/?view=interview",
+      "description": "S'entraîner avec la méthode STAR",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Lettre de Motivation",
+      "url": "/?view=cover-letter",
+      "description": "Rédiger une lettre de motivation sur-mesure",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Score de Correspondance",
+      "url": "/?view=match",
+      "description": "Évaluer la correspondance CV / Offre",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

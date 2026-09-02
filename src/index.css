@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, .font-display {
+    letter-spacing: -0.025em;
+  }
+
+  /* Ensure inputs and buttons don't zoom automatically on iOS Safari */
+  input, textarea, select, button {
+    font-size: 16px;
+  }
+  @media (min-width: 640px) {
+    input, textarea, select, button {
+      font-size: inherit;
+    }
+  }
+}
+
+/* Safe Area Inset Utilities for iOS & Android with Notches / Gestures */
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pl-safe {
+  padding-left: max(0px, env(safe-area-inset-left));
+}
+
+.pr-safe {
+  padding-right: max(0px, env(safe-area-inset-right));
+}
+
+/* Bottom navigation bar safe offset */
+.safe-bottom-nav {
+  padding-bottom: max(0.75rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+}
+
+/* Smooth mobile tap and active feedback */
+.active-press:active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+/* Authentic Letter Typography & Handwriting Styles */
+.font-handwriting {
+  font-family: 'Caveat', cursive, sans-serif;
+}
+
+.font-calligraphy-1 {
+  font-family: 'Dancing Script', cursive, sans-serif;
+}
+
+.font-calligraphy-2 {
+  font-family: 'Alex Brush', cursive, sans-serif;
+}
+
+.font-calligraphy-3 {
+  font-family: 'Homemade Apple', cursive, sans-serif;
+}
+
+.font-serif-luxury {
+  font-family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+}
+
+.font-serif-classic {
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+/* Subtle glowing pulse for AI analysis */
+@keyframes ai-pulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-1deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.25), 0 0 30px rgba(168, 85, 247, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.45), 0 0 50px rgba(56, 189, 248, 0.25);
+  }
+}
+
+@keyframes shimmer-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes border-rotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-ai-pulse {
+  animation: ai-pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 7s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer-slide 2.5s infinite;
+}
+
+/* Luminous Glow & Border Utilities */
+.luminous-border-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luminous-border-card:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: 0 20px 35px -12px rgba(99, 102, 241, 0.16), 0 0 20px rgba(99, 102, 241, 0.12);
+  transform: translateY(-2px);
+}
+
+.luminous-gradient-border {
+  position: relative;
+  background: white;
+  border-radius: 1.25rem;
+}
+
+.luminous-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: calc(1.25rem + 1.5px);
+  background: linear-gradient(115deg, #6366f1, #38bdf8, #a855f7, #ec4899, #6366f1);
+  background-size: 300% 300%;
+  animation: border-rotate 8s ease infinite;
+  z-index: -1;
+  opacity: 0.7;
+}
+
+.glow-cyan-aura {
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.25);
+}
+
+.glow-indigo-aura {
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.22);
+}
+
+.glow-amber-aura {
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
+}
+
+.glow-emerald-aura {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.2);
+}
+
+/* Print optimizations for authentic paper letter export */
+@media print {
+  body {
+    background: white !important;
+    color: #0f172a !important;
+  }
+  
+  nav, header, aside, .no-print {
+    display: none !important;
+  }
+  
+  .print-page {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 20mm !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
